@@ -1,26 +1,27 @@
-user_input = input("Enter numbers separated by spaces: ")
+numbers = input("Enter numbers separated by spaces: ")
 
-t = tuple(int(x) for x in user_input.split())
+t = tuple(int(num) for num in numbers.split())
 print("Original Tuple:", t)
 
 choice = input("Do you want to add or remove an element? (add/remove): ").lower()
 
-if choice == "add":
-    value = int(input("Enter value to add: "))
-    temp = list(t)        # Convert tuple to list
-    temp.append(value)
-    t = tuple(temp)       # Convert back to tuple
-    print("Updated Tuple:", t)
-
-elif choice == "remove":
-    value = int(input("Enter value to remove: "))
-    temp = list(t)
-    if value in temp:
-        temp.remove(value)
-        t = tuple(temp)
+match choice:
+    case "add":
+        value = int(input("Enter value to add: "))
+        temp_list = list(t)    
+        temp_list.append(value)
+        t = tuple(temp_list)   
         print("Updated Tuple:", t)
-    else:
-        print("Value not found in tuple.")
 
-else:
-    print("Invalid choice.")
+    case "remove":
+        value = int(input("Enter value to remove: "))
+        temp_list = list(t)
+        if value in temp_list:
+            temp_list.remove(value)
+            t = tuple(temp_list)
+            print("Updated Tuple:", t)
+        else:
+            print("Value not found in tuple.")
+
+    case _:
+        print("Invalid choice. Please enter 'add' or 'remove'.")
